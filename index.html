@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CareBridge Volunteer MVP</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Primary">
+        <div class="brand">
+          <div class="brand-mark">CB</div>
+          <div>
+            <h1>CareBridge</h1>
+            <p>Volunteer workflow companion</p>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Sections">
+          <button class="nav-item active" data-view="dashboard"><i data-lucide="layout-dashboard"></i><span>Overview</span></button>
+          <button class="nav-item" data-view="schedule"><i data-lucide="calendar-days"></i><span>Schedule</span></button>
+          <button class="nav-item" data-view="practice"><i data-lucide="video"></i><span>Practice</span></button>
+          <button class="nav-item" data-view="helpbot"><i data-lucide="message-circle-question"></i><span>Helpbot</span></button>
+          <button class="nav-item" data-view="handoff"><i data-lucide="clipboard-check"></i><span>Checks</span></button>
+        </nav>
+
+        <section class="supervisor-card">
+          <p class="eyebrow">VWO supervision</p>
+          <h2>Next review</h2>
+          <p>Mon, 7:00 PM with Ms Tan</p>
+          <button class="ghost-button icon-button" id="openHandoff"><i data-lucide="arrow-right"></i><span>Open handoff</span></button>
+        </section>
+      </aside>
+
+      <section class="main-panel">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Minimum viable product</p>
+            <h2 id="pageTitle">Overview</h2>
+          </div>
+          <div class="status-strip" aria-label="Operational safeguards">
+            <span>Consent logged</span>
+            <span>PDPA-lite mode</span>
+            <span>Supervisor audit trail</span>
+          </div>
+        </header>
+
+        <section class="view active" id="dashboard">
+          <div class="hero-band">
+            <div>
+              <p class="eyebrow">Today</p>
+              <h3>Keep volunteers useful, prepared, and supervised.</h3>
+              <p>
+                A lightweight workspace for matching availability with VWO needs,
+                practising sensitive conversations, and escalating concerns early.
+              </p>
+            </div>
+            <div class="metric-grid" aria-label="Summary metrics">
+              <div class="metric"><strong>4</strong><span>recommended visits</span></div>
+              <div class="metric"><strong>92%</strong><span>profile readiness</span></div>
+              <div class="metric"><strong>2</strong><span>items need supervisor check</span></div>
+            </div>
+          </div>
+
+          <div class="content-grid">
+            <article class="panel workflow-panel">
+              <div class="panel-head">
+                <h3>Volunteer pipeline</h3>
+                <span class="tag">Workflow fit</span>
+              </div>
+              <div class="workflow-steps" aria-label="VWO workflow stages">
+                <button class="workflow-step active" data-stage="intake">
+                  <strong>1. Intake</strong>
+                  <span>Profile, consent, language, availability</span>
+                </button>
+                <button class="workflow-step" data-stage="match">
+                  <strong>2. Match</strong>
+                  <span>Recommend VWO slots and elder needs</span>
+                </button>
+                <button class="workflow-step" data-stage="train">
+                  <strong>3. Train</strong>
+                  <span>Roleplay before first contact</span>
+                </button>
+                <button class="workflow-step" data-stage="serve">
+                  <strong>4. Serve</strong>
+                  <span>Calendar visit, helpbot, live guidance</span>
+                </button>
+                <button class="workflow-step" data-stage="review">
+                  <strong>5. Review</strong>
+                  <span>Reflection, risk triage, supervisor sign-off</span>
+                </button>
+              </div>
+              <div class="workflow-detail" id="workflowDetail">
+                Intake creates a clean volunteer profile with consent, preferred language, days, and risk boundaries before any case data is shown.
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Best next actions</h3>
+                <span class="tag">Auto-prioritised</span>
+              </div>
+              <ul class="action-list">
+                <li>
+                  <strong>Confirm Thursday eldercare slot</strong>
+                  <span>Matched to your language preference and travel radius.</span>
+                </li>
+                <li>
+                  <strong>Practise first-visit conversation</strong>
+                  <span>AI roleplay suggests tone, pacing, and escalation moments.</span>
+                </li>
+                <li>
+                  <strong>Complete risk acknowledgement</strong>
+                  <span>Required before unsupervised follow-up calls.</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Privacy assurances</h3>
+                <span class="tag muted">By design</span>
+              </div>
+              <div class="assurance-list">
+                <div><strong>Minimal data</strong><span>No medical notes unless VWO approves.</span></div>
+                <div><strong>Role access</strong><span>Volunteers see only assigned cases.</span></div>
+                <div><strong>Redaction</strong><span>Helpbot masks names before AI guidance.</span></div>
+                <div><strong>Escalation log</strong><span>Every concern routes to a supervisor.</span></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="schedule">
+          <div class="content-grid wide-left">
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Availability planner</h3>
+                <span class="tag">Recommendation engine</span>
+              </div>
+              <form class="planner" id="plannerForm">
+                <label>
+                  Weekly hours
+                  <input type="range" min="1" max="12" value="5" id="hoursRange" />
+                  <output id="hoursOut">5 hours</output>
+                </label>
+                <label>
+                  Preferred focus
+                  <select id="focusSelect">
+                    <option>Elder befriending</option>
+                    <option>Meal delivery</option>
+                    <option>Digital literacy</option>
+                    <option>Caregiver respite</option>
+                  </select>
+                </label>
+                <label>
+                  Comfort level
+                  <select id="comfortSelect">
+                    <option>New volunteer</option>
+                    <option>Some experience</option>
+                    <option>Ready for complex cases</option>
+                  </select>
+                </label>
+                <fieldset class="day-picker">
+                  <legend>Preferred days</legend>
+                  <label><input type="checkbox" value="Mon" checked /> Mon</label>
+                  <label><input type="checkbox" value="Wed" /> Wed</label>
+                  <label><input type="checkbox" value="Thu" checked /> Thu</label>
+                  <label><input type="checkbox" value="Sat" checked /> Sat</label>
+                  <label><input type="checkbox" value="Sun" /> Sun</label>
+                </fieldset>
+                <label>
+                  Calendar
+                  <select id="calendarSelect">
+                    <option>Google Calendar</option>
+                    <option>Outlook Calendar</option>
+                    <option>Apple Calendar</option>
+                    <option>Manual reminders</option>
+                  </select>
+                </label>
+                <button class="primary-button icon-button" type="submit"><i data-lucide="sparkles"></i><span>Recommend timetable</span></button>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Suggested week</h3>
+                <span class="tag muted" id="matchScore">Fit score 88</span>
+              </div>
+              <div class="timeline" id="timeline"></div>
+              <button class="ghost-button icon-button calendar-button" id="calendarButton"><i data-lucide="calendar-plus"></i><span>Prepare calendar sync</span></button>
+              <p class="small-note" id="calendarNote">Calendar connection is mocked for this MVP.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="practice">
+          <div class="practice-layout">
+            <article class="video-card">
+              <div class="panel-head">
+                <h3>AI roleplay call</h3>
+                <span class="tag" id="sentimentTag">Reserved</span>
+              </div>
+              <div class="language-row" aria-label="Language selection">
+                <button class="chip active" data-lang="en"><i data-lucide="languages"></i><span>English</span></button>
+                <button class="chip" data-lang="zh"><i data-lucide="languages"></i><span>中文</span></button>
+                <button class="chip" data-lang="ms"><i data-lucide="languages"></i><span>Melayu</span></button>
+                <button class="chip" data-lang="ta"><i data-lucide="languages"></i><span>தமிழ்</span></button>
+              </div>
+
+              <div class="video-sim" id="videoSim" aria-label="Simulated AI elder video call">
+                <div class="call-status">
+                  <span class="live-dot"></span>
+                  Simulated live practice
+                </div>
+                <div class="avatar-face" id="avatarFace">
+                  <span class="eye left"></span>
+                  <span class="eye right"></span>
+                  <span class="mouth"></span>
+                </div>
+                <div class="caption-card">
+                  <p class="persona">Mr Lim, 78, first befriending call</p>
+                  <p id="aiLine">"I do not want to trouble anyone. I am okay lah."</p>
+                </div>
+              </div>
+
+              <div class="sentiment-controls">
+                <button class="chip active" data-sentiment="reserved">Reserved</button>
+                <button class="chip" data-sentiment="anxious">Anxious</button>
+                <button class="chip" data-sentiment="lonely">Lonely</button>
+                <button class="chip" data-sentiment="upset">Upset</button>
+              </div>
+
+              <div class="voice-panel">
+                <button class="primary-button icon-button mic-button" id="recordButton" type="button"><i data-lucide="mic"></i><span>Start voice reply</span></button>
+                <p class="small-note" id="recordStatus">Tap once to simulate transcription.</p>
+              </div>
+
+              <div class="quick-replies" aria-label="Tap response options">
+                <button data-reply="I hear you. Would it be okay if I check in for a few minutes?">Acknowledge</button>
+                <button data-reply="You can choose what feels comfortable. We can go slowly.">Offer choice</button>
+                <button data-reply="If anything feels unsafe, I can ask the VWO staff to support us.">Escalate safely</button>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Transcript and coaching</h3>
+                <span class="tag muted">Low typing</span>
+              </div>
+              <div class="transcript" id="transcript">
+                <div><strong>AI:</strong> I do not want to trouble anyone. I am okay lah.</div>
+              </div>
+              <div class="coach-box" id="coachBox">
+                Tap a reply or simulate voice transcription. Coaching updates based on empathy, autonomy, and safety.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="helpbot">
+          <div class="split-workspace">
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Guidance helpbot</h3>
+                <span class="tag">Redacted advice</span>
+              </div>
+              <div class="chat-log" id="chatLog">
+                <div class="bot">Ask about boundaries, escalation, visit preparation, or sensitive conversations.</div>
+              </div>
+              <form class="chat-form" id="chatForm">
+                <input id="chatInput" placeholder="Example: What if an elder asks me for money?" />
+                <button class="primary-button icon-button" type="submit"><i data-lucide="send"></i><span>Ask</span></button>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Guardrails</h3>
+                <span class="tag muted">Always on</span>
+              </div>
+              <ul class="guardrail-list">
+                <li>Never expose full case notes to AI prompts.</li>
+                <li>Escalate health, safety, money, abuse, and self-harm signals.</li>
+                <li>Suggest VWO policy steps before personal judgement calls.</li>
+                <li>Keep a supervisor-visible summary after each AI-assisted session.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="handoff">
+          <div class="content-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Supervisor checks</h3>
+                <span class="tag">Workflow control</span>
+              </div>
+              <div class="checklist" id="checklist">
+                <label><input type="checkbox" checked /> Volunteer orientation completed</label>
+                <label><input type="checkbox" checked /> Consent and boundaries acknowledged</label>
+                <label><input type="checkbox" /> First visit reflection submitted</label>
+                <label><input type="checkbox" /> Any risk signal reviewed by VWO staff</label>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Case handoff summary</h3>
+                <span class="tag muted">Shareable</span>
+              </div>
+              <textarea rows="8" id="handoffText">Volunteer is ready for supervised elder befriending. Recommended first assignment: Thursday 6 PM phone check-in with VWO staff follow-up after the call.</textarea>
+              <button class="primary-button icon-button" id="copySummary"><i data-lucide="file-check-2"></i><span>Prepare summary</span></button>
+              <p class="small-note" id="copyNote">No action yet.</p>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Operational loop</h3>
+                <span class="tag muted">VWO-facing</span>
+              </div>
+              <div class="ops-loop">
+                <div><strong>Before</strong><span>Eligibility, consent, profile completeness, training readiness.</span></div>
+                <div><strong>During</strong><span>Calendar attendance, helpbot guidance, redacted AI support.</span></div>
+                <div><strong>After</strong><span>Reflection summary, sentiment flags, supervisor queue.</span></div>
+                <div><strong>Exception</strong><span>Money, safety, health, abuse, or distress signals force escalation.</span></div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
