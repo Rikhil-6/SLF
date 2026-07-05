@@ -51,11 +51,4 @@ C:\Users\JSW_User\.cache\codex-runtimes\codex-primary-runtime\dependencies\pytho
 - The calendar integration is a mock affordance. A production version should add Google/Outlook OAuth, supervisor approval, and audit logging.
 - Privacy guardrails are product-facing placeholders. A production version should add role-based access, consent logs, redaction, encryption, retention rules, and PDPA-aligned policies.
 
-## Suggested GitHub Repo
-
-Recommended repo name:
-
-```text
-carebridge-volunteer-mvp
-```
 
